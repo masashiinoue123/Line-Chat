@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LINE風チャット UI/UX Prototype</title>
+    <meta
+      name="description"
+      content="Firebase連携を想定したLINE風チャットアプリのUI/UXプロトタイプ"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar sidebar-left" id="leftSidebar">
+        <div class="brand-card glass">
+          <div>
+            <p class="eyebrow">UI / UX Design</p>
+            <h1>LINE風 Chat</h1>
+          </div>
+          <button class="icon-btn only-mobile" id="closeSidebarBtn" aria-label="サイドバーを閉じる">✕</button>
+        </div>
+
+        <div class="search-card glass">
+          <label class="search-box" for="roomSearch">
+            <span>⌕</span>
+            <input id="roomSearch" type="search" placeholder="トークを検索" />
+          </label>
+          <div class="segmented-control" role="tablist" aria-label="トークフィルタ">
+            <button class="segment active" data-filter="all">すべて</button>
+            <button class="segment" data-filter="unread">未読</button>
+            <button class="segment" data-filter="group">グループ</button>
+          </div>
+        </div>
+
+        <nav class="nav-shortcuts glass" aria-label="メインナビゲーション">
+          <button class="nav-chip active">トーク</button>
+          <button class="nav-chip">友だち</button>
+          <button class="nav-chip">通話</button>
+          <button class="nav-chip">ニュース</button>
+        </nav>
+
+        <section class="panel glass room-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Conversations</p>
+              <h2>トークリスト</h2>
+            </div>
+            <button class="icon-btn" id="newChatBtn" aria-label="新しいチャット">＋</button>
+          </div>
+          <div class="room-list" id="roomList" aria-live="polite"></div>
+        </section>
+      </aside>
+
+      <main class="chat-stage">
+        <header class="chat-topbar glass">
+          <div class="topbar-left">
+            <button class="icon-btn only-mobile" id="openSidebarBtn" aria-label="サイドバーを開く">☰</button>
+            <button class="avatar large" id="roomAvatarButton" aria-label="プロフィールを開く">L</button>
+            <div>
+              <h2 id="chatTitle">Loading...</h2>
+              <p id="chatSubtitle">接続中</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-btn">検索</button>
+            <button class="ghost-btn">通話</button>
+            <button class="ghost-btn" id="openDetailsBtn">詳細</button>
+          </div>
+        </header>
+
+        <section class="message-board" id="messageBoard" aria-live="polite"></section>
+
+        <section class="composer glass">
+          <div class="quick-actions" aria-label="添付アクション">
+            <button class="round-btn">＋</button>
+            <button class="round-btn">🖼</button>
+            <button class="round-btn">🎤</button>
+            <button class="round-btn">🙂</button>
+          </div>
+          <form id="composerForm" class="composer-form">
+            <label class="composer-input-wrap" for="messageInput">
+              <textarea
+                id="messageInput"
+                rows="1"
+                placeholder="メッセージを入力"
+              ></textarea>
+            </label>
+            <button class="send-btn" type="submit">送信</button>
+          </form>
+          <div class="composer-meta" id="statusBar">
+            Firebase接続を初期化しています...
+          </div>
+        </section>
+      </main>
+
+      <aside class="sidebar sidebar-right glass" id="detailSidebar">
+        <section class="profile-card">
+          <div class="profile-cover"></div>
+          <button class="avatar xl" id="detailAvatar">L</button>
+          <h3 id="detailTitle">ルーム情報</h3>
+          <p id="detailDescription">メンバー・通知設定・ピン留め状態を表示</p>
+        </section>
+
+        <section class="detail-section">
+          <div class="detail-row">
+            <span>通知</span>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span></span>
+            </label>
+          </div>
+          <div class="detail-row">
+            <span>ピン留め</span>
+            <label class="switch">
+              <input type="checkbox" />
+              <span></span>
+            </label>
+          </div>
+          <div class="detail-row">
+            <span>背景テーマ</span>
+            <strong>Mint</strong>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <div class="section-title-row">
+            <h4>UX設計ポイント</h4>
+          </div>
+          <ul class="bullet-list">
+            <li>未読は色と数字で即判別</li>
+            <li>送信欄は親指位置を優先</li>
+            <li>情報量は高いが圧迫感は低く</li>
+            <li>モバイルでは1画面1目的に集中</li>
+          </ul>
+        </section>
+
+        <section class="detail-section">
+          <div class="section-title-row">
+            <h4>Members</h4>
+          </div>
+          <div id="memberList" class="member-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <template id="roomItemTemplate">
+      <button class="room-item" type="button">
+        <div class="avatar-wrap">
+          <div class="avatar"></div>
+          <span class="presence-dot"></span>
+        </div>
+        <div class="room-content">
+          <div class="room-head">
+            <strong class="room-name"></strong>
+            <span class="room-time"></span>
+          </div>
+          <div class="room-meta">
+            <p class="room-preview"></p>
+            <span class="badge unread-badge"></span>
+          </div>
+        </div>
+      </button>
+    </template>
+
+    <template id="messageTemplate">
+      <article class="message-row">
+        <div class="message-avatar avatar small"></div>
+        <div class="message-bubble-wrap">
+          <div class="message-author-row">
+            <strong class="message-author"></strong>
+            <span class="message-time"></span>
+          </div>
+          <div class="message-bubble"></div>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>

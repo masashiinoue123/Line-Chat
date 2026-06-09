@@ -1,0 +1,152 @@
+:root {
+  --bg: #eef3f0;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: #ffffff;
+  --surface-soft: #f4f8f6;
+  --text: #101615;
+  --muted: #69726f;
+  --line: rgba(16, 22, 21, 0.08);
+  --brand: #06c755;
+  --brand-deep: #00a948;
+  --accent: #d7ffe7;
+  --shadow: 0 12px 36px rgba(16, 22, 21, 0.08);
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --sidebar-width: 360px;
+  --detail-width: 320px;
+  --composer-height: 138px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(6, 199, 85, 0.08), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(6, 199, 85, 0.12), transparent 24%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input,
+textarea {
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+}
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.icon-btn,
+.ghost-btn,
+.round-btn,
+.send-btn,
+.nav-chip,
+.segment {
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.icon-btn:hover,
+.ghost-btn:hover,
+.round-btn:hover,
+.send-btn:hover,
+.nav-chip:hover,
+.segment:hover,
+.room-item:hover {
+  transform: translateY(-1px);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #19d96f, #00b34d);
+  color: white;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.avatar.small {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.avatar.large {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+}
+
+.avatar.xl {
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  font-size: 1.6rem;
+}
+
+.only-mobile {
+  display: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 1080px) {
+  .only-mobile {
+    display: inline-grid;
+  }
+}
