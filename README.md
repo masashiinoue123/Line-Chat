@@ -22,7 +22,7 @@ UI確認用のプロトタイプとして作成しており、Firebase側に `ch
 ---
 
 ## ③アプリのデプロイURL
-未デプロイ
+https://masashiinoue123.github.io/Line-Chat/
 
 ※ ローカルで確認する場合は、VSCode の Live Server などを使って `index.html` を起動してください。
 
